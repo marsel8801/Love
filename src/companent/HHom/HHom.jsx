@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import earnIt from "../../assets/earn-it.mp3";
 
 const SCREENS = { ENVELOPE: "envelope", TODO: "todo", QUESTION: "question", RESULT: "result" };
@@ -107,19 +107,21 @@ function Result({ answer }) {
   );
 }
 
-export default function Home() {
+export default function HHom() {
   const [screen, setScreen] = useState(SCREENS.ENVELOPE);
   const [answer, setAnswer] = useState(null);
   const audioRef = useRef(null);
 
-  useEffect(() => {
-    const audio = new Audio(earnIt);
-    audio.loop = true;
-    audio.volume = 0.6;
-    audio.play().catch(() => {});
-    audioRef.current = audio;
-    return () => { audio.pause(); audio.src = ""; };
-  }, []);
+  const startMusic = () => {
+    if (!audioRef.current) {
+      const audio = new Audio(earnIt);
+      audio.loop = true;
+      audio.volume = 0.6;
+      audio.play();
+      audioRef.current = audio;
+    }
+    setScreen(SCREENS.TODO);
+  };
 
   const handleAnswer = (val) => {
     setAnswer(val);
@@ -129,7 +131,7 @@ export default function Home() {
 
   return (
     <>
-      {screen === SCREENS.ENVELOPE && <Envelope onClick={() => setScreen(SCREENS.TODO)} />}
+      {screen === SCREENS.ENVELOPE && <Envelope onClick={startMusic} />}
       {screen === SCREENS.TODO && <TodoCard onOpen={() => setScreen(SCREENS.QUESTION)} />}
       {screen === SCREENS.QUESTION && <Question onAnswer={handleAnswer} />}
       {screen === SCREENS.RESULT && <Result answer={answer} />}

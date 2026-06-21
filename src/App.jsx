@@ -1,9 +1,8 @@
-import Home from "./companent/Home/Home"
+import HHom from "./companent/HHom/HHom";
 
 function App() {
   return(
-      <Home/>
-
+      <HHom/>
   )
 }
  export default App;
